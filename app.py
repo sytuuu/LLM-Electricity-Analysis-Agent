@@ -10,8 +10,8 @@ from main import analyze
 PAGE = """<!doctype html><meta charset=utf-8><title>居民用电分析</title>
 <style>body{max-width:680px;margin:10vh auto;font:18px/1.7 system-ui;color:#153958}
 button{padding:10px;background:#126963;color:white;border:none}</style>
-<h1>居民用电分析</h1><p>上传 UCI 分号表或含 timestamp、electricity_consumption 的整点 CSV。
-本机处理，下载 Markdown 报告、图表和数据表。</p>
+<h1>居民用电分析与负荷预测 · V2.0</h1><p>上传 UCI 分号表或含 timestamp、electricity_consumption 的整点 CSV。
+本机处理，下载分析报告与图表。至少 35 天的有效历史可尝试预测后续 24 小时，查看 next24.csv 和 prediction.png。</p>
 <input id=file type=file accept=".csv,.txt"><button id=run>分析并下载</button><p id=statusText></p>
 <script>
 run.onclick=async()=>{
@@ -73,3 +73,4 @@ if __name__ == "__main__":
     with HTTPServer(("127.0.0.1", port), Handler) as server:
         print(f"服务已启动 http://127.0.0.1:{port}/  按 Ctrl+C 停止", flush=True)
         server.serve_forever()
+

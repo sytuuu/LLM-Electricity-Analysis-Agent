@@ -7,6 +7,7 @@ from urllib.request import urlretrieve
 from processing import (load_electricity_data, clean_electricity_data, check_data_quality,
                         generate_electricity_statistics, extract_time_features, FEATURES, KEY, Y)
 from report import render, plot
+from forecasting import export_predictions
 
 URL = "https://archive.ics.uci.edu/static/public/235/individual+household+electric+power+consumption.zip"
 SHA = "9f84b46ade8a2d8e1286ec4b2b6c2987a45a755c59f263be3b3b3d10dfbda3ff"
@@ -39,6 +40,7 @@ def analyze(source, out, model=None, goal="定位日内高峰"):
     quality["summary"] = json.loads(summary.replace([float("inf"), -float("inf")], float("nan")).to_json())
     (out / "quality.json").write_text(json.dumps(quality, indent=2), encoding="utf-8")
     plot(x, tables, out / "load.png")
+    report += export_predictions(x, out, model, goal)
     (out / "report.md").write_text(report, encoding="utf-8")
     return report
 
@@ -52,3 +54,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     src = args.input or download(Path("data/uci.zip"))
     print(analyze(src, args.out, args.model, args.goal))
+
+
